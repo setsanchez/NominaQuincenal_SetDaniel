@@ -4,83 +4,113 @@
 
 \## Datos del Estudiante
 
-\- \*\*Nombre:\*\* Set Daniel Sanchez Javier
-
-\- \*\*Matrícula:\*\* 2026-1508
-
-\- \*\*Asignatura:\*\* Programación Básica
-
-\- \*\*Plataforma:\*\* Windows Forms (.NET C#)
 
 
+\- Nombre: Set Daniel Sanchez Javier
 
-\---
+\- Matrícula: 2026-1508
+
+\- Asignatura: Programación Básica
+
+\- Plataforma: Windows Forms (.NET C#)
 
 
 
-\## Descripción
-
-Aplicación de escritorio desarrollada en C# (Windows Forms) para gestionar y calcular la nómina quincenal de los empleados. El sistema calcula salarios regulares, horas extra con recargo, incentivos de transporte y deducciones de ley (AFP y SFS) para contratos fijos. Además, permite visualizar el registro de empleados y consultar los acumulados generales en un resumen.
+\## Descripción Breve
 
 
 
-\---
+Aplicación de escritorio desarrollada en C# (Windows Forms) para gestionar y calcular la nómina quincenal de los empleados. El sistema calcula salarios regulares, horas extra con recargo, incentivos de transporte y deducciones de ley (AFP y SFS) para contratos fijos. Además, permite visualizar el registro de empleados y reunir los acumulados generales en un resumen global.
 
 
 
 \## Datos de Entrada
 
-\- \*\*Nombre del Empleado (`txtEmpleado`):\*\* `TextBox` para el nombre completo del colaborador.
-
-\- \*\*Tipo de Contrato (`rdbFijo` / `rdbTemporal`):\*\* `RadioButton` que determina si aplican deducciones de ley.
-
-\- \*\*Cargo (`cmbCargo`):\*\* `ComboBox` con las opciones \*Auxiliar\*, \*Técnico\*, \*Supervisor\* y \*Gerente\*.
-
-\- \*\*Horas Trabajadas (`txtHoras`):\*\* `TextBox` para la cantidad entera de horas laboradas en la quincena (rango válido: 1 a 120).
-
-\- \*\*Incentivo de Transporte (`chkTransporte`):\*\* `CheckBox` para agregar un bono de RD$ 1,500.00.
 
 
+\- Nombre del Empleado: TextBox (txtEmpleado). Nombre completo del colaborador.
 
-\---
+\- Tipo de Contrato: RadioButton (rdbFijo, rdbTemporal). Determina si aplican deducciones de ley.
+
+\- Cargo: ComboBox (cmbCargo). Auxiliar, Técnico, Supervisor y Gerente.
+
+\- Horas Trabajadas: TextBox (txtHoras). Cantidad entera de horas laboradas en la quincena (de 1 a 120).
+
+\- Incentivo de Transporte: CheckBox (chkTransporte). Agrega un bono fijo de RD$ 1,500.00.
 
 
 
-\## Lógica de Negocio
+\## Lógica de Negocio y Procesamiento
 
 
 
-\### 1. Validaciones
+\### 1. Validaciones de Seguridad
 
-\- Verificación de campos obligatorios (nombre, contrato, cargo y horas) mediante `MessageBox`.
 
-\- Validación del rango de horas (entre 1 y 120 horas) usando `int.TryParse`.
 
-\- Control para evitar mostrar el resumen si no existen empleados registrados.
+\- Verificación de campos obligatorios (nombre, contrato, cargo y horas) mediante MessageBox.
+
+\- Validación del rango de horas (de 1 a 120) utilizando int.TryParse.
+
+\- Control para evitar que se muestre el resumen si aún no hay empleados registrados.
 
 
 
 \### 2. Cálculo de Salario y Horas Extra
 
-\- \*\*Jornada regular:\*\* Hasta 88 horas quincenales.
 
-\- \*\*Recargo por horas extra:\*\* 35% (`1.35`) sobre las horas que excedan de 88.
+
+\- Jornada regular: hasta 88 horas quincenales.
+
+\- Recargo por horas extra: 35% adicional (factor 1.35) sobre el valor de cada hora que pase de las 88.
 
 
 
 \### 3. Deducciones de Ley
 
-Aplican únicamente a empleados con contrato \*\*Fijo\*\* sobre la suma del salario regular y las horas extra (sin incluir el incentivo de transporte):
 
-\- \*\*AFP:\*\* 2.87% (`0.0287`)
 
-\- \*\*SFS:\*\* 3.04% (`0.0304`)
+Aplican únicamente a empleados con contrato fijo. Se calculan sobre la suma del salario regular y las horas extra, sin incluir el incentivo de transporte.
 
 
 
-\### 4. Cálculo de Sueldo Neto
+\- AFP (Administradora de Fondos de Pensiones): 2.87% (0.0287)
+
+\- SFS (Seguro Familiar de Salud): 3.04% (0.0304)
+
+
+
+\### 4. Fórmula de Sueldo Neto
+
+
+
+Sueldo Neto = (Salario Regular + Salario Extra + Incentivo) - Deducciones
+
+
+
+\### 5. Acumuladores Generales
+
+
+
+\- Conteo total de empleados registrados.
+
+\- Suma acumulada de Sueldo Bruto, Deducciones y Sueldo Neto.
+
+
+
+\## Datos de Salida
+
+
+
+\- Nómina Registrada: el control ListBox (lstNomina) muestra cada empleado ingresado con el siguiente formato:
+
+
 
 ```text
 
-Sueldo Neto = (Salario Regular + Salario Extra + Incentivo) - Deducciones
+Nombre - Cargo - RD$ SueldoNeto
+
+```
+
+
 
